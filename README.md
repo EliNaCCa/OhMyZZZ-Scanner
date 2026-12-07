@@ -1,56 +1,37 @@
-# About
-A packet capture based scanner for Zenless Zone Zero. Used to quickly gather all your discs, engines and agents data from the game in a single click. Supports game version **3.3** (`OSPRODWin3.3.0`).
+# OhMyZZZ-Scanner
 
-It can be used to quickly import all your data into [Zenless Optimizer](https://pingwinekz.github.io/zenless-optimizer-0delay/) or other tools that accept the same data format.
+**绝区零库存读取工具。** 国服组件由 OhMyZZZ 管理，国际服工具可将库存导入 Zenless Optimizer。
 
-Features of the fork are:
-- Continuous capture - you don't need to relaunch the game to capture again, changes in game like new disc or upgraded disc are captured so the export data is always fresh.
-- Live Export - capture result continuously flowing into the optimizer, so what you see on website matches your in-game data.
+**[国服 1.0.0](https://github.com/EliNaCCa/OhMyZZZ-Scanner/releases/tag/cn-reader-v1.0.0)** · **[国际服下载](https://github.com/pingwinekZ/zzz_packet_capture_0delay/releases)** · **[OhMyZZZ 插件](https://github.com/EliNaCCa/OhMyZZZ)**
 
-<img width="982" height="672" alt="zzzgui_72ozTBJKMD" src="https://github.com/user-attachments/assets/d01620eb-4c59-49fb-b211-604919b1dfb0" />
+## 选择服务器
 
-# Usage
+| | 国服 | 国际服 |
+| --- | --- | --- |
+| **平台** | Windows x64 | Windows / Linux x64 |
+| **使用方式** | 在一条龙的 OhMyZZZ 中启动并核对库存 | 在 `zzzgui` 中读取库存，导出到配装器 |
+| **验证范围** | 1.0.0 已实机登录并核对 1,434 张驱动盘 | 上游文档记录支持 `OSPRODWin3.3.0` |
+| **详细说明** | [国服读取器](cn_reader/README.md) | [国际服上游](https://github.com/pingwinekZ/zzz_packet_capture_0delay) |
 
-## Windows
-- Download the latest `win64` archive from the [releases page](https://github.com/pingwinekZ/zzz_packet_capture_0delay/releases)
-- Extract the archive to a folder of your choice and start `zzzgui.exe` **as administrator** (capturing needs the WinDivert driver, which only loads elevated)
-- On first start the app downloads `datamine.json`, `nap.json`, `manifest.json` and the name cache into `../assets` by itself
-- Press "Start capture", then start the game and log in — the region is detected automatically
-- Turn on "Live export" before capturing to serve the inventory to the optimizer at `ws://127.0.0.1:23313/ws` **OR** press "Copy ZOD JSON" to copy the optimizer import to the clipboard
+## 国服 · 在一条龙里使用
 
-## Linux
-- Download the latest `linux-x86_64` archive from the [releases page](https://github.com/pingwinekZ/zzz_packet_capture_0delay/releases)
-- Extract the archive and keep the `lib/` folder next to the binaries: it contains libpcap, so there is nothing to install and no dependency on the distribution's libpcap version
-- Live capture needs raw-socket access. Run the binaries as root, or grant the capability once:
-  `sudo setcap cap_net_raw,cap_net_admin=eip ./zzzcap` and `sudo setcap cap_net_raw,cap_net_admin=eip ./zzzgui`
-- Start `./zzzgui`, or use the console: `./zzzcap capture --seconds 180`
-- The rest is the same as on Windows: start the game and log in, then use live export, or run `zzzcap live` for the console equivalent (`zzzcap live --out zod.json` also keeps a ZOD JSON file up to date next to the live feed). A game running under Wine/Proton is captured through the host network stack like any other process.
-- Capture listens on every interface by default. If your traffic goes through a VPN or a specific adapter, set `ZZZ_CAPTURE_DEVICE=eth0` (or the matching name from `ip link`) before starting.
-- The archive is built on Ubuntu 22.04, so it needs glibc 2.35 or newer (Ubuntu 22.04+, Debian 12+, current Fedora/Arch). On an older distribution, build it from source instead (see Building).
+1. 安装 OhMyZZZ 0.4.2 或更新版本，切到国服账号。
+2. 在「规则」点「更新规则」检查读取器版本，再到「设置 → 运行设置」点「打开读取器」。
+3. 登录游戏，库存就绪后回「仓库」点「读取仓库」核对张数。[网络读取指南](https://github.com/EliNaCCa/OhMyZZZ/blob/drive-disc-manager/docs/network-reader.md)
 
-# OhMyZZZ CN reader
+## 国际服 · 使用独立界面
 
-This fork also carries the independently versioned CN reader component used by [OhMyZZZ](https://github.com/EliNaCCa/OhMyZZZ). Its pinned build recipe and lock live in [`cn_reader/`](cn_reader/README.md); pushing a `cn-reader-vX.Y.Z` tag runs the dedicated [CN reader release workflow](.github/workflows/cn-reader-release.yml), separately from the scanner releases above.
+![国际服读取器界面，包含库存统计和变更记录](https://github.com/user-attachments/assets/d01620eb-4c59-49fb-b211-604919b1dfb0)
 
-# Disclaimer
-If you have experience and want to help your best bet is to help with updating [GracefulDumper](https://github.com/AleXu224/GracefulDumper) to the latest version of the game, since that is the main blocker.
-If you are eager to help but have no experience then please don't hesitate to reach out [AleXu224](https://github.com/AleXu224) and ask for how things are done.
+*国际服读取器界面，截图来自上游项目。*
 
-# Building
+从国际服发布页选择对应平台的安装包。通过 `Live export` 将库存送到配装器，或用 `Copy ZOD JSON` 导出库存。各平台的权限和依赖见上游使用说明。[国际服下载与使用说明](https://github.com/pingwinekZ/zzz_packet_capture_0delay) · [Zenless Optimizer](https://pingwinekz.github.io/zenless-optimizer-0delay/)
 
-The app is written in Rust. On Windows it builds with the MSVC toolchain; on Linux it needs libpcap headers, plus the usual X11/Wayland/GL development packages for the GUI:
+## 开发与维护
 
-```bash
-# Debian/Ubuntu
-sudo apt install libpcap-dev libxkbcommon-dev libwayland-dev libx11-dev libgl1-mesa-dev
+| 目录 | 内容 |
+| --- | --- |
+| [`cn_reader/`](cn_reader/README.md) | 国服 Windows 构建、源码锁和独立发布 |
+| [`rust/`](rust/README.md) | 国际服 Rust 工程与平台构建说明（上游英文技术文档） |
 
-cd rust
-cargo build --release -p zzz-cli -p zzz-gui
-```
-
-This produces `zzzgui` (the window) and `zzzcap` (the console tool: `capture` / `replay` / `probe` / `export` / `live` / `update`) in `rust/target/release/`. On Windows, `WinDivert.dll` / `WinDivert64.sys` are copied next to them from `rust/.windivert/` (see `rust/README.md`); live capture needs them plus an elevated console. Developer docs live in `rust/README.md`.
-
-The field numbers live in `assets/datamine.json`, so a game update is a data change; `zzzcap probe` is the tool that re-derives them from a capture.
-
-# Credits
-Massive thanks to the Reversed Rooms Discord for helping [AleXu224](https://github.com/AleXu224) with the reverse engineering. 
+国际服工具沿用 MIT 许可，国服读取器和对应源码使用 AGPL-3.0-only。感谢两个上游项目及其贡献者。[MIT 许可证](LICENSE) · [国际服上游](https://github.com/pingwinekZ/zzz_packet_capture_0delay) · [国服上游](https://github.com/Treageer/zzz-drive-exporter)
