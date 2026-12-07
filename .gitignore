@@ -25,3 +25,5 @@ zenless-optimizer-0delay
 release
 # Local release packaging (uploaded to the releases page, not committed)
 release/
+# Python bytecode of ocr/ and cn_reader/
+__pycache__/
