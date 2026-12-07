@@ -28,6 +28,10 @@ Features of the fork are:
 - Capture listens on every interface by default. If your traffic goes through a VPN or a specific adapter, set `ZZZ_CAPTURE_DEVICE=eth0` (or the matching name from `ip link`) before starting.
 - The archive is built on Ubuntu 22.04, so it needs glibc 2.35 or newer (Ubuntu 22.04+, Debian 12+, current Fedora/Arch). On an older distribution, build it from source instead (see Building).
 
+# OhMyZZZ CN reader
+
+This fork also carries the independently versioned CN reader component used by [OhMyZZZ](https://github.com/EliNaCCa/OhMyZZZ). Its pinned build recipe and lock live in [`cn_reader/`](cn_reader/README.md); pushing a `cn-reader-vX.Y.Z` tag runs the dedicated [CN reader release workflow](.github/workflows/cn-reader-release.yml), separately from the scanner releases above.
+
 # Disclaimer
 If you have experience and want to help your best bet is to help with updating [GracefulDumper](https://github.com/AleXu224/GracefulDumper) to the latest version of the game, since that is the main blocker.
 If you are eager to help but have no experience then please don't hesitate to reach out [AleXu224](https://github.com/AleXu224) and ask for how things are done.
