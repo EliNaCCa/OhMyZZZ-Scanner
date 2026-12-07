@@ -31,6 +31,7 @@
 
 | 目录 | 内容 |
 | --- | --- |
+| [`ocr/`](ocr/README.md) | 仓库 OCR 接口、上游扫描器适配、套装字表和穿戴者识别 |
 | [`cn_reader/`](cn_reader/README.md) | 国服 Windows 构建、源码锁和独立发布 |
 | [`rust/`](rust/README.md) | 国际服 Rust 工程与平台构建说明（上游英文技术文档） |
 
